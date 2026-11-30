@@ -507,27 +507,11 @@ h1::first-letter,h2::first-letter,h3::first-letter{text-transform:uppercase}
 .tour-grid img,.gal img,.photo-card img,.doc-photo img{object-position:50% 22%}
 .tour-grid img[src*="play-corner"]{object-position:50% 0}
 
-/* Footer: group of full-body logo animals with a gentle 3D sway */
-.site-footer .foot-animals{position:absolute;right:5%;bottom:calc(100% - 34px);display:flex;align-items:flex-end;gap:2px;perspective:700px;pointer-events:none}
-.foot-animals .ani{display:block;transform-origin:50% 100%;filter:drop-shadow(0 8px 6px rgba(21,122,43,.25));animation:sway3d 6s ease-in-out infinite}
-.ani-deer{width:96px;animation-delay:-1s!important}
-.ani-owl{width:56px;animation-delay:-3s!important;animation-duration:5s!important}
-.ani-giraffe{width:104px;animation-delay:-2s!important;animation-duration:7s!important}
-.ani-tiger{width:76px;animation-delay:-4s!important}
-.ani-bunny{width:58px;animation-name:hop3d!important;animation-duration:3.2s!important}
-.ani-squirrel{width:58px;animation-delay:-5s!important;animation-duration:5.5s!important}
-@keyframes sway3d{0%,100%{transform:rotateY(-14deg) rotateZ(-1.5deg) translateY(0)}50%{transform:rotateY(14deg) rotateZ(1.5deg) translateY(-5px)}}
-@keyframes hop3d{0%,60%,100%{transform:translateY(0) rotateY(-10deg)}30%{transform:translateY(-14px) rotateY(10deg)}}
 
 @media (max-width:980px){
-  .site-footer .foot-animals{right:3%;gap:0}
-  .ani-deer{width:78px}.ani-giraffe{width:86px}.ani-tiger{width:64px}.ani-owl{width:46px}.ani-bunny{width:48px}.ani-squirrel{width:48px}
   .trust-item b,.trust-item small{white-space:normal}
 }
 @media (max-width:620px){
-  .site-footer .foot-animals{right:50%;translate:50% 0}
-  .ani-deer,.ani-squirrel{display:none}
-  .ani-giraffe{width:78px}.ani-tiger{width:58px}.ani-owl{width:42px}.ani-bunny{width:44px}
   .hero-art .giraffe{width:200px;right:50%;margin-right:-40px}
   .hero-art .tooth{width:118px;right:50%;margin-right:-180px;bottom:110px}
 }
@@ -541,6 +525,25 @@ h1,h2,h3{text-wrap:balance}
 @keyframes neck-sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
 .phero-art .art-peek{width:132px;right:-18px;bottom:0}
 @media (max-width:980px){.phero-art .art-peek{width:110px}}
+
+/* Footer: big giraffe stays put; the other logo animals travel right to left, each with its own natural motion */
+.site-footer .foot-animals{position:absolute;left:0;right:0;bottom:calc(100% - 34px);height:250px;overflow:hidden;pointer-events:none}
+.foot-giraffe{position:absolute;right:7%;bottom:0;width:150px;z-index:2;filter:drop-shadow(0 8px 6px rgba(21,122,43,.25))}
+.runner{position:absolute;bottom:0;left:100%;z-index:1;animation:run-across linear infinite}
+.runner svg{display:block;transform-origin:50% 100%;filter:drop-shadow(0 6px 4px rgba(21,122,43,.22))}
+@keyframes run-across{from{transform:translateX(40px)}to{transform:translateX(calc(-100vw - 180px))}}
+.run-deer{animation-duration:15s;animation-delay:-2s}       .run-deer svg{width:92px;animation:leap .9s ease-in-out infinite}
+.run-tiger{animation-duration:21s;animation-delay:-9s}      .run-tiger svg{width:70px;animation:trot .45s ease-in-out infinite}
+.run-bunny{animation-duration:24s;animation-delay:-16s}     .run-bunny svg{width:52px;animation:hop .6s ease-out infinite}
+.run-owl{animation-duration:30s;animation-delay:-4s}        .run-owl svg{width:52px;animation:waddle .7s ease-in-out infinite}
+.run-squirrel{animation-duration:17s;animation-delay:-11s}  .run-squirrel svg{width:54px;animation:scurry .3s ease-in-out infinite}
+@keyframes leap{0%,100%{transform:translateY(0) rotate(0)}40%{transform:translateY(-26px) rotate(-8deg)}70%{transform:translateY(-8px) rotate(4deg)}}
+@keyframes trot{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes hop{0%,100%{transform:translateY(0) scaleY(1)}10%{transform:translateY(0) scaleY(.9)}45%{transform:translateY(-22px) scaleY(1.05)}}
+@keyframes waddle{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg) translateY(-3px)}}
+@keyframes scurry{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px) rotate(-3deg)}}
+@media (max-width:980px){.foot-giraffe{width:120px;right:4%}}
+@media (max-width:620px){.foot-giraffe{width:104px}.run-owl,.run-squirrel{display:none}}
 
 
 /* ---- layout demo additions ---- */
@@ -2240,12 +2243,12 @@ h1,h2,h3{text-wrap:balance}
 <footer class="site-footer">
   <svg class="foot-wave" viewBox="0 0 1440 62" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 C240 0 480 62 720 30 C960 0 1200 56 1440 26 V62 H0 Z" fill="#157A2B"/></svg>
   <div class="foot-animals" aria-hidden="true">
-    <svg class="ani ani-deer" viewBox="0 0 150 175"><use href="#deer"/></svg>
-    <svg class="ani ani-owl" viewBox="0 0 100 120"><use href="#owl"/></svg>
-    <svg class="ani ani-giraffe" viewBox="0 0 200 320"><use href="#giraffe"/></svg>
-    <svg class="ani ani-tiger" viewBox="0 0 130 140"><use href="#tiger"/></svg>
-    <svg class="ani ani-bunny" viewBox="0 0 100 130"><use href="#bunny"/></svg>
-    <svg class="ani ani-squirrel" viewBox="0 0 110 130"><use href="#squirrel"/></svg>
+    <span class="runner run-deer"><svg viewBox="0 0 150 175"><use href="#deer"/></svg></span>
+    <span class="runner run-tiger"><svg viewBox="0 0 130 140"><use href="#tiger"/></svg></span>
+    <span class="runner run-bunny"><svg viewBox="0 0 100 130"><use href="#bunny"/></svg></span>
+    <span class="runner run-owl"><svg viewBox="0 0 100 120"><use href="#owl"/></svg></span>
+    <span class="runner run-squirrel"><svg viewBox="0 0 110 130"><use href="#squirrel"/></svg></span>
+    <svg class="foot-giraffe" viewBox="0 0 200 320"><use href="#giraffe"/></svg>
   </div>
   <div class="wrap">
     <div class="foot-grid">
