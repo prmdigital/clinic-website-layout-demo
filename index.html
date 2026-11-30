@@ -571,11 +571,6 @@ h1,h2,h3{text-wrap:balance}
 @keyframes flap{from{transform:scaleY(1)}to{transform:scaleY(.35)}}
 @media (max-width:980px){.hero-art{height:380px}}
 
-/* Hero: grass patch on the giraffe's shadow */
-.hero-art .grass{position:absolute;right:170px;bottom:14px;width:250px;z-index:1;pointer-events:none}
-.hero-art .giraffe{z-index:0}
-@media (max-width:980px){.hero-art .grass{right:50%;margin-right:-60px;width:230px}}
-@media (max-width:620px){.hero-art .grass{width:200px;margin-right:-40px}}
 
 
 /* ---- layout demo additions ---- */
@@ -900,11 +895,6 @@ h1,h2,h3{text-wrap:balance}
         <span class="spark" style="left:18%;top:200px">✦</span>
         <span class="spark" style="right:8%;top:250px;color:var(--pink);animation-delay:.8s">✦</span>
         <svg class="giraffe" viewBox="0 0 200 320"><use href="#giraffe"/></svg>
-        <svg class="grass" viewBox="0 0 200 34" aria-hidden="true">
-          <ellipse cx="112" cy="28" rx="82" ry="7" fill="#7BC96F"/>
-          <path d="M34 30 L38 16 L42 30 M46 30 L52 12 L56 30 M60 30 L63 18 L67 30 M150 30 L154 14 L158 30 M162 30 L167 18 L171 30 M176 30 L179 20 L183 30 M118 31 L121 22 L124 31 M88 31 L91 21 L94 31" fill="#4FAE47" stroke="#4FAE47" stroke-width="2" stroke-linejoin="round"/>
-          <path d="M40 30 L45 19 L49 30 M156 30 L161 21 L165 30 M128 31 L132 24 L135 31" fill="#3E9A3A" stroke="#3E9A3A" stroke-width="2" stroke-linejoin="round"/>
-        </svg>
         <div class="tooth">
           <svg viewBox="0 0 140 150"><use href="#tooth"/></svg>
           <svg viewBox="0 0 160 40" style="width:150px;position:absolute;left:-80px;top:40px;transform:rotate(-28deg) scaleY(-1)"><use href="#brush"/></svg>
